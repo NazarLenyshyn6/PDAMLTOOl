@@ -362,15 +362,15 @@ const ChatPage: React.FC = () => {
       }
 
       // Images
-      const imageMatch = line.match(/^!\[([^\]]*)\]\(data:image\/[^;]+;base64,([^)]+)\)$/);
-      if (imageMatch) {
+      const imageMatch = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+      if (imageMatch && imageMatch[2].includes('base64')) {
         flushList();
         const altText = imageMatch[1];
-        const base64Data = imageMatch[2];
+        const imageSrc = imageMatch[2];
         elements.push(
           <div key={index} className="my-6">
             <img
-              src={`data:image/png;base64,${base64Data}`}
+              src={imageSrc}
               alt={altText}
               className="w-full max-h-[600px] min-h-[400px] rounded-lg shadow-lg border border-gray-200"
               style={{ objectFit: 'contain' }}
@@ -591,7 +591,12 @@ const ChatPage: React.FC = () => {
                 if (parsed.type === 'text' && parsed.data) {
                   streamAccumulatorRef.current += parsed.data;
                 } else if (parsed.type === 'image' && parsed.data) {
-                  const imageMarkdown = `\n![Generated Image](${parsed.data})\n`;
+                  // Convert base64 string to proper data URI for image display
+                  const base64String = parsed.data.replace(/\s/g, '');
+                  const dataUri = base64String.startsWith('data:') 
+                    ? base64String 
+                    : `data:image/png;base64,${base64String}`;
+                  const imageMarkdown = `\n![Generated Image](${dataUri})\n`;
                   streamAccumulatorRef.current += imageMarkdown;
                 }
 
@@ -652,18 +657,6 @@ const ChatPage: React.FC = () => {
 
   return (
     <div className="h-screen bg-gray-50 flex flex-col">
-      {/* Header */}
-      <div className="bg-white shadow-md border-b border-gray-100 px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
-        <h1 className="text-lg sm:text-xl font-semibold text-gray-800">AI Assistant</h1>
-        <button
-          onClick={startNewChat}
-          className="bg-gray-700 hover:bg-gray-800 text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg transition-colors flex items-center gap-1 sm:gap-2 text-sm sm:text-base"
-        >
-          <Plus className="w-4 h-4" />
-          New Chat
-        </button>
-      </div>
-
       {/* Messages Container */}
       <div 
         ref={containerRef}
@@ -709,9 +702,9 @@ const ChatPage: React.FC = () => {
       </div>
 
       {/* Input Area */}
-      <div className="border-t border-gray-200 bg-white px-3 sm:px-6 py-3 sm:py-4">
+      <div className="bg-gray-50 px-4 sm:px-6 py-4">
         <div className="max-w-4xl mx-auto">
-          <div className="relative">
+          <div className="relative bg-white rounded-2xl shadow-lg border border-gray-100">
             <textarea
               value={inputMessage}
               onChange={(e) => setInputMessage(e.target.value)}
@@ -721,24 +714,23 @@ const ChatPage: React.FC = () => {
                   sendMessage();
                 }
               }}
-              placeholder="Type your message here..."
-              className="w-full bg-white border border-gray-200 rounded-xl px-3 sm:px-4 py-2 sm:py-3 pr-20 sm:pr-24 text-sm sm:text-base text-gray-800 placeholder-gray-400 focus:outline-none focus:border-gray-400 focus:ring-2 focus:ring-gray-200 transition-all resize-none"
+              placeholder="Ask a question..."
+              className="w-full bg-transparent rounded-2xl px-4 sm:px-5 py-3 sm:py-4 pr-14 sm:pr-16 text-sm sm:text-base text-gray-800 placeholder-gray-500 focus:outline-none resize-none"
               rows={1}
-              style={{ minHeight: '48px', maxHeight: '200px' }}
+              style={{ minHeight: '52px', maxHeight: '120px' }}
               disabled={isLoading}
             />
             
             <button
               onClick={sendMessage}
               disabled={!inputMessage.trim() || isLoading}
-              className={`absolute right-2 bottom-2 rounded-xl px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base transition-all ${
+              className={`absolute right-2 bottom-2 rounded-full p-2 sm:p-2.5 transition-all ${
                 !inputMessage.trim() || isLoading
-                  ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                  : 'bg-gray-700 text-white hover:bg-gray-800'
+                  ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                  : 'bg-gray-700 text-white hover:bg-gray-800 hover:scale-105'
               }`}
             >
-              <Send className="w-3 h-3 sm:w-4 sm:h-4 inline mr-1 sm:mr-2" />
-              Send
+              <Send className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </div>
         </div>

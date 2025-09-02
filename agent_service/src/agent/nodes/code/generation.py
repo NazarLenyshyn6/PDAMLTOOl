@@ -19,9 +19,8 @@ class CodeGenerationNode(BaseNode):
             {
                 "dependencies": state.dependencies,
                 "dataset_summary": state.dataset_summary,
-                "code_summary": state.code_summary,
                 "code_variables": state.code_variables,
-                "subtask": state.subtasks[0],
+                "task": state.task,
             }
         ).content
 

@@ -7,7 +7,6 @@ from agent.nodes.base import BaseNode
 from agent.state import AgentState
 from agent.prompts.task_decomposition import task_decomposition_prompt
 from agent.models.anthropic_ import medium_temp_model
-from agent.structured_outputs.task.decomposition import TaskDecompositionOutput
 
 
 class TaskDecompositionNode(BaseNode):
@@ -18,10 +17,10 @@ class TaskDecompositionNode(BaseNode):
         """..."""
 
         print("* TaskDecompositionNode -> ")
-        state.subtasks = self._chain.invoke(
+        state.task = self._chain.invoke(
             {"question": state.question},
             config={"metadata": {"stream": False}},
-        ).subtasks
+        ).content
 
         return state
 
@@ -29,5 +28,4 @@ class TaskDecompositionNode(BaseNode):
 task_decomposition_node = TaskDecompositionNode(
     model=medium_temp_model,
     prompt=task_decomposition_prompt,
-    structured_output=TaskDecompositionOutput,
 )

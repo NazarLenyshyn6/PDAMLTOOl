@@ -12,6 +12,6 @@ def routing_from_code_executor(state: AgentState):
             return "code_debugger"
         return "fallback_handler"
     else:
-        if len(state.subtasks) == 0:
-            return "analysis_responder"
-        return "code_generator"
+        if state.visualization:
+            return "visualization_display"
+        return "analysis_responder"

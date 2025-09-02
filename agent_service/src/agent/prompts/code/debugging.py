@@ -117,8 +117,6 @@ code_debugging_prompt = ChatPromptTemplate.from_messages(
             "Only operate on explicitly described dataset structure."
         ),
         HumanMessagePromptTemplate.from_template(
-            "**Summary of Previously Executed Code and Variables:**\n"
-            "{code_summary}\n\n"
             "**CURRENTLY AVAILABLE VARIABLES:**\n"
             "{code_variables}\n"
             "Use only these existing variables unless explicitly creating a new one to meet an instruction step."

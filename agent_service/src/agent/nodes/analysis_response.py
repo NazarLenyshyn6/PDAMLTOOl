@@ -45,16 +45,13 @@ class AnalysisResponseNode(BaseNode):
         print("* AnalysisReportGenerationNode -> ")
 
         # Format raw analysis report for clarity
-        analysis_responses = [
-            self._parse_analysis_response(analysis_response)
-            for analysis_response in state.analysis_responses
-        ]
+        analysis_response = self._parse_analysis_response(state.analysis_response)
 
         # Generate a polished report using the model chain
         self._chain.invoke(
             {
                 "question": state.question,
-                "analysis_responses": analysis_responses,
+                "analysis_response": analysis_response,
             }
         ).content
 

@@ -1,6 +1,6 @@
 """..."""
 
-from typing import List, Optional, Dict, Deque
+from typing import List, Optional, Dict
 
 from pydantic import BaseModel, Field
 
@@ -12,22 +12,17 @@ class AgentState(BaseModel):
     question: str
     dataset_summary: str
     dependencies: List[str]
+    code_variables: Dict
 
     # --------------------
-    subtasks: Optional[Deque[str]] = Field(default=None)
+    task: Optional[str] = Field(default=None)
     code: Optional[str] = Field(default=None)
 
     # --------------------
+    error_message: Optional[str] = Field(default=None)
     max_debugging_attempts: int = Field(default=5)
     current_debugging_attempt: int = Field(default=1)
 
     # --------------------
-    error_message: Optional[str] = Field(default=None)
-    code_summary: Optional[str] = Field(default="")
-    code_variables: Dict
-
-    # --------------------
-    analysis_responses: Optional[List] = Field(default_factory=list)
-
-    ## --------------------
+    analysis_response: Optional[List] = Field(default_factory=list)
     visualization: Optional[str] = Field(default=None)

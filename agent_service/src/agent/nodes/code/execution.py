@@ -121,19 +121,19 @@ class CodeExecutionNode:
             # )
 
             # Update analysis responses
-            analysis_response = state.code_variables.get("analysis_report")
-            if analysis_response:
-                state.analysis_responses.append(analysis_response)
+            state.analysis_response = state.code_variables.get("analysis_report")
 
             # Update visualization if exists
             state.visualization = state.code_variables.get("image")
 
+            print(
+                "Visualization:",
+                len(state.visualization) if state.visualization is not None else 0,
+            )
+
             # Clear previous error messages and reset debagging attemps counter
             state.error_message = None
             state.current_debugging_attempt = 0
-
-            # Remove subtask
-            state.subtasks.popleft()
 
         except Exception as e:
             # Capture any execution errors

@@ -73,7 +73,6 @@ class AgentGraph(BaseModel):
                 "analysis_responder": "analysis_responder",
                 "fallback_handler": "fallback_handler",
                 "code_debugger": "code_debugger",
-                "code_generator": "code_generator",
             },
         )
 

@@ -14,7 +14,7 @@ class FallbackHandlingNode(BaseNode):
     @override
     def invoke(self, state: AgentState):
         """..."""
-        self._chain.invoke({"question": state.subtasks[0]})
+        self._chain.invoke({"question": state.task})
 
         return state
 
