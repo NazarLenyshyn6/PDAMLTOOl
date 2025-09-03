@@ -1,4 +1,15 @@
-"""..."""
+"""
+This module defines a ChatPromptTemplate for **FAANG-level Python code debugging**
+for machine learning and data analysis tasks.
+
+Key Responsibilities:
+- Correct broken Python code provided by the user while preserving all prior context.
+- Generate **direct, fully executable Python code** that fixes the specified error.
+- Maintain **technical rigor**: optimize for correctness, efficiency, and clarity.
+- Track and log all operations, metrics, findings, and insights in `analysis_report`.
+- Ensure **complete safety**: no runtime errors, safe variable access, and strict library usage.
+- Do not generalize, modularize, or add explanations — focus only on immediate execution.
+"""
 
 from langchain.prompts import (
     ChatPromptTemplate,

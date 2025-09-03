@@ -1,4 +1,12 @@
-"""..."""
+"""
+This module defines the `AnalysisResponseNode`, responsible for converting
+raw analysis outputs into a polished, human-readable report.
+
+Responsibilities:
+- Format structured analysis data (lists, dictionaries) into readable text.
+- Invoke a high-temperature language model to generate a concise,
+  structured response suitable for end-user presentation.
+"""
 
 from typing import override
 from pprint import pformat
@@ -10,7 +18,14 @@ from agent.models.anthropic_ import high_temp_model
 
 
 class AnalysisResponseNode(BaseNode):
-    """..."""
+    """
+    Node for generating structured, human-readable analysis reports
+    from the agent's raw analysis results.
+
+    Attributes:
+        model: The language model used for generating final report text.
+        prompt: The prompt template guiding report formatting and content.
+    """
 
     @staticmethod
     def _parse_analysis_response(analysis_response: list) -> str:
@@ -41,8 +56,21 @@ class AnalysisResponseNode(BaseNode):
 
     @override
     def invoke(self, state: AgentState):
+        """
+        Generate a polished analysis report and update the agent state.
 
-        print("* AnalysisReportGenerationNode -> ")
+        Steps:
+        1. Parse and format the raw analysis response.
+        2. Invoke the language model chain to generate a structured report.
+
+        Args:
+            state : Current agent state containing question
+                                and analysis_response.
+
+        Returns:
+            AgentState: Updated agent state (analysis_response processed
+                        and formatted for reporting).
+        """
 
         # Format raw analysis report for clarity
         analysis_response = self._parse_analysis_response(state.analysis_response)
@@ -58,6 +86,7 @@ class AnalysisResponseNode(BaseNode):
         return state
 
 
+# Preconfigured instance of AnalysisResponseNode for integration into the agent graph
 analysis_response_node = AnalysisResponseNode(
     model=high_temp_model, prompt=analysis_response_prompt
 )

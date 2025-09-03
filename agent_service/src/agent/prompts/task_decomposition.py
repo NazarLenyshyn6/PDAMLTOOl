@@ -1,4 +1,16 @@
-"""..."""
+"""
+
+This module defines the ChatPromptTemplate used for **time series task decomposition**.
+It provides a structured system message to guide the AI agent to output **single-step, result-oriented actions** for time series datasets.
+
+Key Responsibilities:
+- Ensure generated instructions are **single-step and actionable**.
+- Focus all actions on **time series datasets**, respecting temporal patterns (trend, seasonality, lag features, etc.).
+- Maintain **result-oriented planning**, producing outputs that directly satisfy the user’s request.
+- Avoid intermediate steps, reasoning, or explanations.
+- Ensure clarity, directness, and readiness for code generation.
+- Adapt to **any time series domain** and maintain continuity with prior analysis.
+"""
 
 from langchain.prompts import (
     ChatPromptTemplate,

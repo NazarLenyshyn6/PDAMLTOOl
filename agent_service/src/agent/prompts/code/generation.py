@@ -1,4 +1,14 @@
-"""..."""
+"""
+This module defines a ChatPromptTemplate for generating **Python code**
+for time series analysis, modeling, and visualization tasks.
+
+Key Responsibilities:
+- Generate **direct, executable, beginner-friendly Python code** based on user instructions.
+- Ensure **error-free execution**, variable safety, and strict adherence to dataset context.
+- Handle both **time series analysis** and **visualization tasks**, producing outputs in `analysis_report` and/or `image`.
+- Enforce library constraints, naming conventions, and strict code structure.
+- Avoid explanations, reasoning, or intermediate steps; produce **exactly what the user requested**.
+"""
 
 from langchain.prompts import (
     ChatPromptTemplate,

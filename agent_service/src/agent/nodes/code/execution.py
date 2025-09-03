@@ -1,4 +1,9 @@
-"""..."""
+"""
+
+This module defines `CodeExecutionNode`, responsible for executing Python code
+produced by the agent, managing variable states, handling execution errors,
+and updating analysis/visualization results in the agent's state.
+"""
 
 import re
 import pickle
@@ -11,7 +16,17 @@ from agent.state import AgentState
 
 
 class CodeExecutionNode:
-    """ """
+    """
+    Node to execute Python code from the agent's state safely, capturing
+    results, analysis reports, visualizations, and handling errors.
+
+    Responsibilities:
+    - Dynamically import required dependencies.
+    - Execute code in a controlled environment combining previous variables.
+    - Capture only pickle-serializable variables to avoid execution issues.
+    - Update the agent state with new variables, visualizations, and analysis reports.
+    - Track and report execution errors for debugging or fallback.
+    """
 
     @staticmethod
     def _import_dependencies(dependencies: List[str]):
@@ -88,8 +103,6 @@ class CodeExecutionNode:
             AgentState: Updated state with executed variables, error messages, and summaries.
         """
 
-        print("* CodeExecutionNode -> ")
-
         # Extract the Python code block from the state
         code = cls._extract_code(state.code)
 
@@ -115,21 +128,11 @@ class CodeExecutionNode:
 
             state.code_variables = variables
 
-            # Summarize executed code
-            # SummarizationNode.code_summarization(
-            #     state, code, state.code_summary, state.variables
-            # )
-
-            # Update analysis responses
+            # Update analysis response
             state.analysis_response = state.code_variables.get("analysis_report")
 
             # Update visualization if exists
             state.visualization = state.code_variables.get("image")
-
-            print(
-                "Visualization:",
-                len(state.visualization) if state.visualization is not None else 0,
-            )
 
             # Clear previous error messages and reset debagging attemps counter
             state.error_message = None
